@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💰 Gestor de Pagos Mensuales</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Gestor Inteligente de Pagos Mensuales</h1>
+        <p>Organiza tus gastos, calcula tu objetivo mensual y sigue tu progreso.</p>
+    </header>
+
+    <main>
+        <section id="input-section">
+            <h2>Añadir Nuevo Pago ➕</h2>
+            <form id="payment-form">
+                <div>
+                    <label for="name">Nombre del Gasto/Deuda:</label>
+                    <input type="text" id="name" required placeholder="Netflix, Préstamo coche, etc.">
+                </div>
+                <div>
+                    <label for="totalMonths">Total de Meses a Pagar:</label>
+                    <input type="number" id="totalMonths" required min="1" value="1">
+                </div>
+                <div>
+                    <label for="monthlyAmount">Monto Mensual a Pagar ($):</label>
+                    <input type="number" id="monthlyAmount" required min="0.01" step="0.01">
+                </div>
+                <button type="submit">Registrar Pago</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section id="summary-section">
+            <h2>📊 Resumen Financiero</h2>
+            <div id="general-metrics">
+                <div class="metric-card" id="total-monthly-goal">
+                    <h3>Objetivo Mensual a Juntar</h3>
+                    <p class="amount">$ 0.00</p>
+                </div>
+                <div class="metric-card" id="total-spent-overall">
+                    <h3>Monto Total Acumulado</h3>
+                    <p class="amount">$ 0.00</p>
+                </div>
+                <div class="metric-card" id="total-payments-count">
+                    <h3>Pagos Pendientes</h3>
+                    <p class="amount">0</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <button id="register-all-button" class="action-button" disabled>
+                    Registrar Pago del Mes 📅
+                </button>
+            </div>
+
+            <div class="chart-container-general">
+                <h3>Progreso General de Pagos</h3>
+                <canvas id="general-progress-chart"></canvas>
+            </div>
+        </section>
+
+        <hr>
+
+        <section id="table-section">
+            <h2>📋 Detalle de Pagos (Vista Excel)</h2>
+            <div class="table-wrapper">
+                <table id="payments-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Monto Mensual</th>
+                            <th>Meses Totales</th>
+                            <th>Meses Pagados</th>
+                            <th>Progreso (%)</th>
+                            <th>Monto Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <hr>
+
+        <section id="charts-section">
+            <h2>📈 Gráficos de Progreso Individual</h2>
+            <div id="individual-charts-container">
+                <p id="no-charts-message">Añade un pago para ver su gráfico de progreso.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Gestor de Pagos Mensuales. Creado con ❤️.</p>
+    </footer>
+
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Selecciona los Pagos Realizados este Mes</h2>
+            <form id="modal-form">
+                <div id="modal-payments-list">
+                    </div>
+                <button type="submit" id="confirm-payments-button">Confirmar Pagos</button>
+            </form>
+            <p class="modal-message"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
